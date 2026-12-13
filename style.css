@@ -1,5 +1,8 @@
 
-/* Original website styling */
+/* =====================================
+   GENERAL WEBSITE STYLING
+   ===================================== */
+
 body {
   max-width: 700px;
   margin: 0 auto;
@@ -13,7 +16,19 @@ img, video {
   height: auto;
 }
 
-/* Overview page: large photo with text overlay */
+
+/* =====================================
+   OVERVIEW PAGE STYLING
+   ===================================== */
+
+body.overview {
+  background-color: #F8F1E7;
+  color: #49352A;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* Full-width hero section */
+
 .overview .hero {
   position: relative;
   width: 100vw;
@@ -25,8 +40,10 @@ img, video {
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  background-color: #241B4B;
+  background-color: #B9653F;
 }
+
+/* Hero image */
 
 .overview .hero img {
   position: absolute;
@@ -38,49 +55,102 @@ img, video {
   margin: 0;
 }
 
+/* Dark overlay for readable white text */
+
 .overview .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(20, 12, 40, 0.45);
+  background: rgba(50, 25, 15, 0.35);
 }
+
+/* Hero heading and tagline */
 
 .overview .hero-content {
   position: relative;
   z-index: 1;
   padding: 20px;
-  color: white;
+  color: #FFFFFF;
 }
 
 .overview .hero h1 {
-  color: white;
+  color: #FFFFFF;
+  font-family: 'Nunito', sans-serif;
   font-size: clamp(40px, 7vw, 76px);
+  font-weight: 900;
+  line-height: 1.15;
   margin: 0 0 15px;
 }
 
 .overview .hero p {
-  color: white;
+  color: #FFFFFF;
+  font-family: 'Nunito', sans-serif;
   font-size: 20px;
+  font-weight: 700;
   margin: 0;
 }
+
+
+/* =====================================
+   OVERVIEW NAVIGATION
+   ===================================== */
+
+.overview > p:first-of-type {
+  background-color: #B9653F;
+  padding: 15px;
+  margin: 0;
+  text-align: center;
+}
+
+.overview > p:first-of-type a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.overview > p:first-of-type a:hover {
+  color: #FFE0B2;
+}
+
+
+/* =====================================
+   OVERVIEW PROJECT CONTENT
+   ===================================== */
+
+.overview h2 {
+  color: #49352A;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+}
+
+.overview > p,
+.overview ul {
+  color: #49352A;
+}
+
+.overview a {
+  color: #B9653F;
+}
+
+.overview a:hover {
+  color: #E6A15B;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+   ===================================== */
 
 @media (max-width: 600px) {
   .overview .hero {
     height: 420px;
   }
-}
 
-/* Bubbly font for Overview page only */
-.overview {
-  font-family: 'Nunito', sans-serif;
-}
+  .overview .hero h1 {
+    font-size: 42px;
+  }
 
-.overview .hero h1 {
-  font-family: 'Nunito', sans-serif;
-  font-weight: 900;
-}
-
-.overview .hero p {
-  font-family: 'Nunito', sans-serif;
-  font-weight: 700;
+  .overview .hero p {
+    font-size: 17px;
+  }
 }
