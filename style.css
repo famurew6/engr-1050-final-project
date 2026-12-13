@@ -69,3 +69,18 @@ img, video {
     height: 420px;
   }
 }
+
+/* Bubbly font for Overview page only */
+.overview {
+  font-family: 'Nunito', sans-serif;
+}
+
+.overview .hero h1 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+}
+
+.overview .hero p {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+}
