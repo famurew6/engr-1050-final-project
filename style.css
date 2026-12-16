@@ -145,3 +145,75 @@ body.overview {
     font-size: 17px;
   }
 }
+/* =====================================
+   COMPONENTS PAGE STYLING
+   ===================================== */
+
+/* Components page background and font */
+
+body.components {
+  background-color: #F8F1E7;
+  color: #49352A;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Navigation banner at the top */
+
+.components > p:first-of-type {
+  background-color: #B9653F;
+  padding: 15px;
+  margin: 0 0 30px;
+  text-align: center;
+}
+
+.components > p:first-of-type a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.components > p:first-of-type a:hover {
+  color: #FFE0B2;
+}
+
+/* Main heading */
+
+.components h1 {
+  color: #49352A;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+}
+
+/* Section headings */
+
+.components h2 {
+  color: #49352A;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+}
+
+/* Paragraphs and lists */
+
+.components p,
+.components li {
+  color: #49352A;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Links */
+
+.components a {
+  color: #A85F3D;
+}
+
+.components a:hover {
+  color: #D9A66F;
+}
+
+/* Images */
+
+.components img {
+  border-radius: 4px;
+}
