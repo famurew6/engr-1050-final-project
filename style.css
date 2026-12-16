@@ -40,19 +40,11 @@ body.overview {
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  background-color: #B9653F;
-}
 
-/* Hero image */
-
-.overview .hero img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  margin: 0;
+  background-image: url("media/OrderPal_background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* Dark overlay for readable white text */
