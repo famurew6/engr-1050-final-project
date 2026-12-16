@@ -154,7 +154,7 @@ body.overview {
 body.components {
   background-color: #F8F1E7;
   color: #49352A;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Nunito', sans-serif;
 }
 
 /* Navigation banner at the top */
@@ -180,7 +180,7 @@ body.components {
 
 .components h1 {
   color: #49352A;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Nunito', sans-serif;
   font-weight: 800;
 }
 
@@ -188,7 +188,7 @@ body.components {
 
 .components h2 {
   color: #49352A;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Nunito', sans-serif;;
   font-weight: 700;
 }
 
@@ -197,7 +197,7 @@ body.components {
 .components p,
 .components li {
   color: #49352A;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Nunito', sans-serif;
   font-size: 16px;
   line-height: 1.7;
 }
