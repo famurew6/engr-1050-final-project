@@ -217,3 +217,59 @@ body.components {
 .components img {
   border-radius: 4px;
 }
+
+
+/* FINAL DEMO PAGE */
+
+body:has(video) {
+    background-color: #F8F1E7;
+    color: #49352A;
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.7;
+}
+
+/* Navigation bar */
+body:has(video) > p:first-of-type {
+    background-color: #B9653F;
+    padding: 15px;
+    margin: 0 0 30px;
+    text-align: center;
+}
+
+body:has(video) > p:first-of-type a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+}
+
+body:has(video) > p:first-of-type a:hover {
+    color: #FFE0B2;
+}
+
+/* Page heading */
+body:has(video) h1 {
+    color: #49352A;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Description */
+body:has(video) p {
+    color: #49352A;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Demo video */
+body:has(video) video {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 8px;
+}
