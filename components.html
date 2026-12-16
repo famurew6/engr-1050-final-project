@@ -25,11 +25,56 @@
 <h2>Push Buttons</h2>
 
 <p>The four pushbuttons allow customers to navigate the menu, customize food items, manage their cart, and complete their orders. The first button cycles between the three food categories: burgers, fries, and drinks. The second button allows customers to customize their selections, such as switching a burger from regular to plain, and then add the customized item to their cart. The third button cancels an order or can later remove an item from the cart. To continue ordering, customers press the first button again to select another food category like fries and repeat the process. Finally, the fourth button initiates checkout, displaying the order's total cost on the LCD.</p>
-<p> </p>The four pushbuttons (K1–K4) were connected to GPIO pins GP10, GP11, GP12, and GP13 on the Raspberry Pi Pico using jumper wires. Each button served as an individual digital input, allowing the Pico to independently detect button presses.<p>
-  <p>The Raspberry Pi Pico was programmed using MicroPython to detect button presses. Button states were monitored using variables for the previous and current button states (oldbuttonstate and newbuttonstate), allowing the program to detect when a button transitioned from unpressed to pressed. A continuous while loop checked for button inputs, while conditional statements, like "if oldbuttonstate == 0 and newbuttonstate == 1," determined which action to execute. A short delay (time.sleep(0.01)) was also used to help prevent repeated detections from a single press. This logic enabled the four buttons to control menu navigation, food customization, cart management, and checkout, with the LCD updating to display the corresponding selections and order total.</p>  
+<p>The four pushbuttons (K1–K4) were connected to GPIO pins GP10, GP11, GP12, and GP13 on the Raspberry Pi Pico using jumper wires. Each button served as an individual digital input. GP10 was used for menu navigation (next), GP11 for adding items to the cart, GP12 for going back or removing items, and GP13 for checkout. The buttons were configured using Pin.IN and Pin.PULL_UP to allow the Pico to detect when each button was pressed.<p>
+<p> The Raspberry Pi Pico was programmed using MicroPython to detect button presses. Dictionaries were used to store the raw and stable states of each button, along with the time of its last state change. A read_button() function continuously checked the button inputs using a for loop and conditional statements. The program used time.ticks_ms() and time.ticks_diff() to apply a 30-millisecond delay before registering a change in button state, helping prevent repeated detections from a single press. When a button was pressed, the function identified which button was activated and returned its corresponding name. Additional functions, including show() and money(), were used to display information and format prices.<p>
+  
 <p style="text-align: center;">
-  <img src="media/final1_push_buttons.jpg" alt="The push buttons connected to GP10, 11, 12, 13" width="600">
+  <img src="media/final1_push_buttons.jpg" alt="The pushbuttons connected to GP10, GP11, GP12, and GP13." width="600">
 </p>
+
+<h2>Python Code</h2>
+
+<p>The following MicroPython code is a snippet of the Python we used to configures the four pushbuttons as GPIO inputs and detect button presses:</p>
+
+<pre><code>buttons = {
+    'next': Pin(10, Pin.IN, Pin.PULL_UP),
+    'add': Pin(11, Pin.IN, Pin.PULL_UP),
+    'back': Pin(12, Pin.IN, Pin.PULL_UP),
+    'checkout': Pin(13, Pin.IN, Pin.PULL_UP)
+}
+...
+def show(*lines):
+    # Default OLED font: 16 characters across, 8 lines down.
+    oled.fill(0)
+    for row in range(min(len(lines), OLED_HEIGHT // 8)):
+        oled.text(str(lines[row])[:OLED_WIDTH // 8], 0, row * 8)
+    oled.show()
+
+def money(cents):
+    return '$%d.%02d' % (cents // 100, cents % 100)
+
+raw_button = {}
+stable_button = {}
+button_changed = {}
+for name in buttons:
+    raw_button[name] = 1
+    stable_button[name] = 1
+    button_changed[name] = time.ticks_ms()
+
+def read_button():
+    event = None
+    now = time.ticks_ms()
+    for name in buttons:
+        value = buttons[name].value()
+        if value != raw_button[name]:
+            raw_button[name] = value
+            button_changed[name] = now
+        if time.ticks_diff(now, button_changed[name]) &gt;= 30:
+            if value != stable_button[name]:
+                stable_button[name] = value
+                if value == 0 and event is None:
+                    event = name
+    return event</code></pre>
 
 <h2>Color Sensor</h2>
 
