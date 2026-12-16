@@ -219,9 +219,10 @@ body.components {
 }
 
 
+
 /* FINAL DEMO PAGE */
 
-body:has(video) {
+body.demo {
     background-color: #F8F1E7;
     color: #49352A;
     font-family: 'Nunito', sans-serif;
@@ -229,43 +230,52 @@ body:has(video) {
 }
 
 /* Navigation bar */
-body:has(video) > p:first-of-type {
+.demo > p:first-of-type {
     background-color: #B9653F;
     padding: 15px;
     margin: 0 0 30px;
     text-align: center;
 }
 
-body:has(video) > p:first-of-type a {
+.demo > p:first-of-type a {
     color: #FFFFFF;
     text-decoration: none;
     font-family: 'Nunito', sans-serif;
     font-weight: 800;
 }
 
-body:has(video) > p:first-of-type a:hover {
+.demo > p:first-of-type a:hover {
     color: #FFE0B2;
 }
 
-/* Page heading */
-body:has(video) h1 {
+/* Headings */
+.demo h1,
+.demo h2 {
     color: #49352A;
     font-family: 'Nunito', sans-serif;
     font-weight: 900;
-    text-align: center;
-    margin-bottom: 25px;
 }
 
-/* Description */
-body:has(video) p {
+/* Text */
+.demo p,
+.demo li {
     color: #49352A;
     font-family: 'Nunito', sans-serif;
     font-size: 16px;
     line-height: 1.7;
 }
 
+/* Links */
+.demo a {
+    color: #A85F3D;
+}
+
+.demo a:hover {
+    color: #D9A66F;
+}
+
 /* Demo video */
-body:has(video) video {
+.demo video {
     display: block;
     width: 100%;
     max-width: 650px;
